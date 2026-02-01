@@ -22,6 +22,12 @@ def get_db():
     finally:
         db.close()
 
+
+#Homepage
+@app.get("/")
+def home_page():
+    return "Eastvantage Address Book is running"
+
 #read all
 @app.get("/addresses")
 def get_address_list(db:session=Depends(get_db)):
